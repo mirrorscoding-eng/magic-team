@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { NumberInput, PhoneInput } from "@/components/admin/NumberInput";
 import { Icon } from "@/components/brand/Icon";
 import { confirmDialog } from "@/components/admin/ConfirmDialog";
 import { tip } from "@/lib/tip";
@@ -339,9 +340,10 @@ function FieldInput({ field, value, onChange, options }: { field: Field; value: 
     case "l":
       return <LInput value={value as L} onChange={onChange} multiline={field.multiline} />;
     case "text":
+      if (field.phone) return <PhoneInput className={`${inputCls} font-latin`} value={(value as string) ?? ""} onChange={onChange} digitsOnly={field.phone === "digits"} placeholder={field.placeholder} />;
       return <input className={`${inputCls} ${field.ltr ? "font-latin" : ""}`} dir={field.ltr ? "ltr" : undefined} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={field.placeholder} />;
     case "number":
-      return <input type="number" step={field.step ?? 1} className={`${inputCls} font-latin`} dir="ltr" value={Number.isFinite(value as number) ? (value as number) : 0} onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))} />;
+      return <NumberInput className={`${inputCls} font-latin`} value={value as number} onChange={onChange} decimal={!Number.isInteger(field.step ?? 1)} />;
     case "range": {
       const v = Number.isFinite(value as number) ? (value as number) : Math.round((field.min + field.max) / 2);
       return (

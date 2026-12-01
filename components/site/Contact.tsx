@@ -3,6 +3,7 @@ import { useActionState, useContext } from "react";
 import { submitContact } from "@/app/actions";
 import { Icon } from "@/components/brand/Icon";
 import { Logo } from "@/components/brand/Logo";
+import { cleanPhone } from "@/lib/digits";
 import type { Contact as CT, Locale, Settings } from "@/lib/types";
 import { t } from "@/lib/types";
 import { Reveal, SlideContext } from "./shown";
@@ -40,7 +41,7 @@ export function Contact({ data, settings, locale }: { data: CT; settings: Settin
               <div className="grid gap-3 sm:grid-cols-2">
                 <input name="name" required placeholder={ar ? "الاسم" : "Name"} className={field} autoComplete="name" />
                 <input name="company" placeholder={ar ? "اسم الشركة / العلامة" : "Company / brand"} className={field} autoComplete="organization" />
-                <input name="phone" type="tel" placeholder={ar ? "رقم الهاتف" : "Phone"} className={field} dir="ltr" autoComplete="tel" />
+                <input name="phone" type="tel" inputMode="tel" lang="en" placeholder={ar ? "رقم الهاتف" : "Phone"} className={field} dir="ltr" autoComplete="tel" onInput={(e) => { const el = e.currentTarget; const v = cleanPhone(el.value); if (v !== el.value) el.value = v; }} />
                 <input name="email" type="email" placeholder={ar ? "البريد الإلكتروني" : "Email"} className={field} dir="ltr" autoComplete="email" />
               </div>
               <select name="service" className={field} defaultValue="">

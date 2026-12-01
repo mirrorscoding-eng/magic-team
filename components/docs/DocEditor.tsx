@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import { convertQuote, deleteDoc, duplicateDoc, saveDoc } from "@/app/admin/docs-actions";
 import { confirmDialog } from "@/components/admin/ConfirmDialog";
+import { NumberInput, PhoneInput } from "@/components/admin/NumberInput";
 import { ImageInput, inputCls } from "@/components/admin/SchemaForm";
 import { Icon } from "@/components/brand/Icon";
 import { DOC_NAME, DOC_ROUTE, emptyItem, invoiceStatus, money, totals, type Company, type Doc, type Invoice, type LineItem, type Party, type Plan, type Quote } from "@/lib/docs";
@@ -217,9 +218,7 @@ const Text = ({ value, onChange, ltr, placeholder }: { value: string; onChange: 
 const Area = ({ value, onChange, rows = 4, placeholder }: { value: string; onChange: (v: string) => void; rows?: number; placeholder?: string }) => (
   <textarea className={`${inputCls} leading-7`} rows={rows} value={value ?? ""} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
 );
-const Num = ({ value, onChange }: { value: number; onChange: (v: number) => void }) => (
-  <input type="number" min={0} className={`${inputCls} font-latin`} dir="ltr" value={Number.isFinite(value) ? value : 0} onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))} />
-);
+const Num = ({ value, onChange }: { value: number; onChange: (v: number) => void }) => <NumberInput className={`${inputCls} font-latin`} value={value} onChange={onChange} />;
 const DateIn = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
   <input type="date" className={`${inputCls} font-latin [color-scheme:dark]`} dir="ltr" value={value ?? ""} onChange={(e) => onChange(e.target.value)} />
 );
@@ -289,7 +288,7 @@ function ClientCard({ value, onChange, title = "العميل" }: { value: Party;
       <div className="grid gap-4 md:grid-cols-2">
         <F label="اسم الشركة / العلامة"><Text value={value.company} onChange={(company) => s({ company })} /></F>
         <F label="اسم الشخص"><Text value={value.name} onChange={(name) => s({ name })} /></F>
-        <F label="الهاتف"><Text ltr value={value.phone} onChange={(phone) => s({ phone })} /></F>
+        <F label="الهاتف"><PhoneInput className={`${inputCls} font-latin`} value={value.phone} onChange={(phone) => s({ phone })} /></F>
         <F label="الإيميل"><Text ltr value={value.email} onChange={(email) => s({ email })} /></F>
         <F label="العنوان" className="md:col-span-2"><Text value={value.address} onChange={(address) => s({ address })} /></F>
       </div>

@@ -3,7 +3,7 @@ import type { ContentKey } from "./types";
 /** `help` overrides the generic how-to text shown when hovering a field. */
 export type Field = (
   | { type: "l"; key: string; label: string; multiline?: boolean }
-  | { type: "text"; key: string; label: string; ltr?: boolean; placeholder?: string }
+  | { type: "text"; key: string; label: string; ltr?: boolean; placeholder?: string; /** a phone number ("digits": digits only) — Arabic digits become English */ phone?: true | "digits" }
   | { type: "number"; key: string; label: string; step?: number }
   | { type: "range"; key: string; label: string; min: number; max: number; step?: number; ends?: [string, string]; unit?: string }
   | { type: "bool"; key: string; label: string }
@@ -365,8 +365,8 @@ export const SCHEMAS: EditorSchema[] = [
       { type: "l", key: "seoTitle", label: "عنوان الصفحة (SEO)", help: "العنوان اللي يطلع بنتائج كوكل وبتبويب المتصفح. خلّيه قصير وواضح (أقل من ٦٠ حرف)." },
       { type: "l", key: "seoDescription", label: "وصف الصفحة (SEO)", multiline: true, help: "السطرين اللي يطلعون تحت العنوان بنتائج كوكل. جملة أو جملتين عن ماجك." },
       { type: "text", key: "email", label: "البريد الإلكتروني", ltr: true },
-      { type: "text", key: "phone", label: "رقم الهاتف", ltr: true },
-      { type: "text", key: "whatsapp", label: "رقم الواتساب (أرقام فقط مع رمز الدولة)", ltr: true, help: "أرقام فقط بدون + وبدون فراغات، تبدي برمز الدولة. مثال: 9647701234567" },
+      { type: "text", key: "phone", label: "رقم الهاتف", ltr: true, phone: true },
+      { type: "text", key: "whatsapp", label: "رقم الواتساب (أرقام فقط مع رمز الدولة)", ltr: true, phone: "digits", help: "أرقام فقط بدون + وبدون فراغات، تبدي برمز الدولة. مثال: 9647701234567" },
       { type: "l", key: "address", label: "العنوان" },
       { type: "text", key: "instagram", label: "رابط إنستغرام", ltr: true },
       { type: "text", key: "tiktok", label: "رابط تيك توك", ltr: true },
